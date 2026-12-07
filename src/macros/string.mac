@@ -1,0 +1,11 @@
+%ifndef STRING_MAC
+%define STRING_MAC
+
+
+%macro string 2+
+	%1 db %2
+	%{1}Len equ $ - %1
+%endmacro
+
+
+%endif ; STRING_MAC
