@@ -6,7 +6,7 @@ section .rodata
 
 
 section .text
-global _start
+	global _start
 
 _start:
 	mov edi, 1
