@@ -5,7 +5,6 @@ target_link_options(${PROJECT_NAME} PRIVATE
     -s
     --fatal-warnings
     --warn-common
-    -pie
     -no-dynamic-linker
 )
 

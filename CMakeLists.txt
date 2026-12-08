@@ -16,7 +16,10 @@ else()
     message(STATUS "Using the latest day/part (${AOC_DAY})")
 endif()
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "src/days/${AOC_DAY}/*.asm")
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    src/days/${AOC_DAY}/*.asm
+    src/utils/*.asm
+)
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -26,8 +29,17 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     src/days/${AOC_DAY}
 )
 
+if (${CMAKE_SYSTEM_NAME} STREQUAL Darwin)
+    message(STATUS "Running on macOS")
+    set(CMAKE_LINKER "/opt/homebrew/opt/x86_64-linux-gnu-binutils/bin/x86_64-linux-gnu-ld")
+
+    set(CMAKE_ASM_NASM_LINK_EXECUTABLE
+        "<CMAKE_LINKER> <CMAKE_ASM_NASM_LINK_FLAGS> <LINK_FLAGS> <OBJECTS> -o <TARGET> <LINK_LIBRARIES>"
+    )
+endif()
+
 # add extra flags and settings here
-set(NASM_FLAGS -w+all -w-reloc "-P${CMAKE_SOURCE_DIR}/src/pch/rel.inc")
+set(NASM_FLAGS -w+all -w-reloc "-P${CMAKE_SOURCE_DIR}/src/pch/rel.inc" -felf64)
 set(SETTINGS
     [["settings": {
         "nasm.extraFlags": []]
