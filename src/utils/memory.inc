@@ -5,15 +5,15 @@
 ; super lame leaking allocator
 ; basically just another stack   my brother just another me
 ; improve if needed
-extern alloc;(qw size) -> qw ptr
+extern alloc;(qw size) -> qw ptr for writing
 
-extern free;(qw size) -> qw ptr to new brk
+extern free;(qw size)
 
 
 ; ret ptr is probably 8 bytes aligned (0x...008)
-extern map;(qw size) -> qw ptr/negative err code
+extern map;(qw size) -> qw ptr
 
-extern unmap;(qw ptr) -> 0/negative err code
+extern unmap;(qw ptr)
 
 
 %endif ; MEMORY_INC

@@ -17,7 +17,10 @@ else()
 endif()
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    src/entry.asm
     src/days/${AOC_DAY}/*.asm
+
+    src/macros/*.asm
     src/utils/*.asm
 )
 add_executable(${PROJECT_NAME} ${SOURCES})
