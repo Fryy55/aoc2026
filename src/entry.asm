@@ -21,7 +21,7 @@ _start:
 	jmp .initArrayCalls
 
 	.skipInitArr:
-	lea rbp, [rsp - 8] ; preload main rbp (+retaddr push)
+	lea rbp, [rsp - 8] ; preload main rbp (+retaddr push; rbp points to retaddr)
 	call main
 
 	xor edi, edi
