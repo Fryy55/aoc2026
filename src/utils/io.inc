@@ -1,6 +1,7 @@
 %ifndef IO_INC
 %define IO_INC
 
+
 ;* open syscall synapsis
 ; flags:
 ;   r  0x0
@@ -25,6 +26,7 @@
 ;
 ;   unnamed temp file         0x410000
 ; mode is octal unix style dac
+
 extern openRead;(qw(char*) path) -> dw fd
 
 ; handles errors
@@ -45,7 +47,7 @@ extern getCurFile;(qw(file*) hidPtr) -> qw hid ptr
 extern setCurFile;(qw(file*) fileInfo)
 
 ; overwrites cur open file
-extern mapFile;(dw fd)
+extern mapFileRead;(dw fd)
 
 ; operates on cur open file
 ; doesn't check boundaries, verify input format beforehand

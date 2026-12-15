@@ -27,7 +27,7 @@ section .text
 	global getCurFile
 	global setCurFile
 
-	global mapFile
+	global mapFileRead
 	global readWord
 
 	global puts
@@ -149,7 +149,7 @@ setCurFile:;(qw(file*) fileInfo)
 	ret
 
 
-mapFile:;(dw fd)
+mapFileRead:;(dw fd)
 	push rbp
 	mov rbp, rsp
 
@@ -189,7 +189,7 @@ mapFile:;(dw fd)
 	mov r8d, edi ; fd
 	xor edi, edi ; addr
 	mov rsi, qword [rsp + 48] ; length
-	mov edx, 0x3 ; prot (PROT_READ | PROT_WRITE; 0b01 | 0b10)
+	mov edx, 0x1 ; prot (PROT_READ; 0x1)
 	mov r10d, 0x2 ; flags (MAP_PRIVATE; 0x2)
 	xor r9d, r9d ; offset
 	mov eax, 9 ; mmap
