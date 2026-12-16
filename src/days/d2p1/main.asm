@@ -57,7 +57,7 @@ main:
 	jz .parseCont
 
 	sub edx, 0x62
-	movzx edx, byte [chrTransLUT + rdx] ; edx: next (1-6)
+	movzx edx, byte [abs chrTransLUT + rdx] ; edx: next (1-6)
 	mov ebx, edx ; save next
 
 	;? roygbv
