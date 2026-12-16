@@ -21,6 +21,9 @@ main:
 	mov edi, eax
 	call mapFileRead
 
+	mov edi, eax
+	call close
+
 
 	sub rsp, 8
 	.readLoop:

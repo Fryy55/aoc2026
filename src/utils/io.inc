@@ -47,7 +47,7 @@ extern getCurFile;(qw(file*) hidPtr) -> qw hid ptr
 extern setCurFile;(qw(file*) fileInfo)
 
 ; overwrites cur open file
-extern mapFileRead;(dw fd)
+extern mapFileRead;(dw fd) -> dw fd (for easy close)
 
 ; operates on cur open file
 ; doesn't check boundaries, verify input format beforehand

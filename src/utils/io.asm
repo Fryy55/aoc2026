@@ -86,6 +86,7 @@ close:;(dw fd)
 	; edi: failed fd
 	; rax: code
 	mov r8d, edi ; save fd
+	push rbx
 	mov rbx, rax ; save err code
 
 	mov edi, 2
@@ -126,6 +127,7 @@ close:;(dw fd)
 	syscall
 
 	add rsp, 32
+	pop rbx
 	ret
 
 
@@ -149,7 +151,7 @@ setCurFile:;(qw(file*) fileInfo)
 	ret
 
 
-mapFileRead:;(dw fd)
+mapFileRead:;(dw fd) -> dw fd
 	push rbp
 	mov rbp, rsp
 
@@ -204,6 +206,7 @@ mapFileRead:;(dw fd)
 	mov qword [curFileEnd], rax
 	mov dword [curFileFd], r8d
 
+	mov eax, r8d ; fd ret
 	mov rsp, rbp
 	pop rbp
 	ret
